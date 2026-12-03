@@ -1,0 +1,2034 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITSupport | IT Management</title>
+
+  <style>
+    :root {
+      --bg:#f4f6fb;
+      --white:#fff;
+      --sidebar:#17243a;
+      --sidebar-light:#263650;
+      --primary:#4776ed;
+      --primary-light:#edf2ff;
+      --text:#202c40;
+      --muted:#8b96a9;
+      --border:#e9edf4;
+      --green:#159b72;
+      --green-light:#e9f8f1;
+      --orange:#e99a32;
+      --orange-light:#fff5e8;
+      --red:#df5151;
+      --red-light:#fff0ef;
+      --shadow:0 5px 25px rgba(30,55,90,.055);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Segoe UI",Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      font-size:14px;
+    }
+
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+
+    .app{display:flex;min-height:100vh}
+
+    .sidebar{
+      width:245px;
+      background:var(--sidebar);
+      color:white;
+      position:fixed;
+      top:0;bottom:0;left:0;
+      display:flex;
+      flex-direction:column;
+      padding:25px 16px;
+      z-index:10;
+    }
+
+    .logo{padding:0 12px 35px}
+    .logo h1{margin:0;font-size:25px;letter-spacing:-.7px}
+    .logo h1 span{color:#82a5ff}
+    .logo p{color:#9aa9bf;font-size:11px;margin:5px 0 0}
+
+    .menu-title{
+      color:#8291a9;
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1.3px;
+      padding:10px 13px;
+    }
+
+    .nav-menu{display:grid;gap:6px}
+
+    .nav-item{
+      width:100%;
+      border:0;
+      background:transparent;
+      color:#bdc8d9;
+      padding:12px 13px;
+      text-align:left;
+      border-radius:9px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      transition:.2s;
+      font-weight:500;
+    }
+
+    .nav-item:hover{background:var(--sidebar-light);color:white}
+    .nav-item.active{
+      background:var(--primary);
+      color:white;
+      box-shadow:0 4px 12px rgba(71,118,237,.25);
+    }
+
+    .nav-icon{width:21px;text-align:center;font-size:17px}
+
+    .sidebar-bottom{
+      margin-top:auto;
+      padding:15px 10px;
+      border-top:1px solid #334157;
+      color:#aebbd0;
+      font-size:12px;
+    }
+
+    .sidebar-bottom strong{
+      display:block;
+      color:white;
+      margin-bottom:4px;
+    }
+
+    .main-area{
+      margin-left:245px;
+      width:calc(100% - 245px);
+      min-width:0;
+    }
+
+    .topbar{
+      height:76px;
+      background:var(--white);
+      border-bottom:1px solid var(--border);
+      padding:0 32px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .topbar-title{font-weight:700;font-size:16px}
+    .topbar-right{display:flex;align-items:center;gap:18px}
+
+    .system-status{
+      color:var(--green);
+      font-size:12px;
+      display:flex;
+      align-items:center;
+      gap:7px;
+    }
+
+    .system-dot{
+      width:8px;height:8px;
+      background:var(--green);
+      border-radius:50%;
+    }
+
+    .avatar{
+      width:37px;height:37px;
+      border-radius:50%;
+      background:var(--primary-light);
+      color:var(--primary);
+      display:grid;
+      place-items:center;
+      font-weight:750;
+    }
+
+    .theme-button{
+      width:38px;height:38px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:var(--bg);
+      font-size:18px;
+      transition:.2s;
+    }
+
+    .theme-button:hover{transform:rotate(15deg)}
+
+    .content{
+      max-width:1500px;
+      margin:auto;
+      padding:30px 32px;
+    }
+
+    .page-heading{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:25px;
+    }
+
+    .page-heading h2{font-size:23px;margin:0;font-weight:750}
+    .page-heading p{color:var(--muted);margin:7px 0 0;font-size:13px}
+
+    .page{display:none}
+    .page.active{display:block}
+
+    .btn{
+      padding:10px 16px;
+      border:1px solid transparent;
+      border-radius:9px;
+      font-weight:650;
+      transition:.2s;
+    }
+
+    .btn-primary{background:var(--primary);color:white}
+    .btn-primary:hover{background:#315fda;transform:translateY(-1px)}
+    .btn-light{
+      background:var(--primary-light);
+      color:var(--primary);
+      border-color:#dfe8ff;
+    }
+    .btn-light:hover{background:#dfe8ff}
+    .btn-danger{
+      background:var(--red-light);
+      color:var(--red);
+      border-color:#ffdada;
+    }
+    .btn-danger:hover{background:#ffe1e1}
+    .btn-small{padding:7px 10px;font-size:11px;border-radius:7px}
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:17px;
+      margin-bottom:23px;
+    }
+
+    .stat-card{
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:13px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      min-width:0;
+    }
+
+    .stat-top{display:flex;justify-content:space-between;align-items:center}
+
+    .stat-icon{
+      width:42px;height:42px;
+      border-radius:11px;
+      display:grid;
+      place-items:center;
+      font-size:19px;
+    }
+
+    .stat-icon.blue{background:#edf2ff;color:#4776ed}
+    .stat-icon.orange{background:var(--orange-light);color:var(--orange)}
+    .stat-icon.green{background:var(--green-light);color:var(--green)}
+    .stat-icon.red{background:var(--red-light);color:var(--red)}
+
+    .stat-card h3{font-size:28px;margin:16px 0 4px}
+    .stat-card p{color:var(--muted);margin:0;font-size:12px}
+
+    .panel{
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:13px;
+      padding:23px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+      min-width:0;
+    }
+
+    .panel-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .panel-header h3{margin:0;font-size:16px}
+    .panel-header p{color:var(--muted);font-size:12px;margin:5px 0 0}
+
+    .dashboard-grid{
+      display:grid;
+      grid-template-columns:1.3fr 1fr;
+      gap:20px;
+    }
+
+    .chart-list{display:grid;gap:19px}
+    .chart-item{display:grid;gap:8px}
+    .chart-label{display:flex;justify-content:space-between;font-size:12px}
+    .chart-track{
+      height:9px;
+      background:#f0f2f7;
+      border-radius:20px;
+      overflow:hidden;
+    }
+    .chart-fill{height:100%;border-radius:20px;transition:width .3s}
+    .chart-fill.blue{background:#4776ed}
+    .chart-fill.orange{background:#e99a32}
+    .chart-fill.green{background:#159b72}
+    .chart-fill.red{background:#df5151}
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+    }
+
+    label{
+      display:grid;
+      gap:8px;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:650;
+    }
+
+    input,select,textarea{
+      width:100%;
+      padding:11px 13px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      background:var(--bg);
+      color:var(--text);
+      outline:none;
+      transition:.2s;
+    }
+
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--primary);
+      background:var(--white);
+      box-shadow:0 0 0 3px rgba(56,103,232,.10);
+    }
+
+    textarea{resize:vertical;min-height:90px}
+    .form-full{grid-column:1/-1}
+    .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+    .filters{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:end;
+      margin-bottom:18px;
+    }
+
+    .filter-search{flex:1;min-width:190px}
+    .filter-control{min-width:145px}
+
+    .table-wrap{
+      overflow-x:auto;
+      border:1px solid var(--border);
+      border-radius:10px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:var(--white);
+      font-size:12px;
+    }
+
+    th{
+      background:var(--bg);
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+    }
+
+    th,td{
+      text-align:left;
+      padding:14px 13px;
+      border-bottom:1px solid var(--border);
+      white-space:nowrap;
+    }
+
+    tbody tr:hover{background:var(--bg)}
+    tbody tr:last-child td{border-bottom:none}
+    td.large{min-width:170px;white-space:normal;font-weight:650}
+    .ticket-id{color:var(--primary);font-weight:750}
+
+    .action-group{display:flex;align-items:center;gap:6px}
+
+    .badge{
+      display:inline-block;
+      padding:5px 9px;
+      border-radius:20px;
+      font-size:10px;
+      font-weight:750;
+      border:1px solid transparent;
+    }
+
+    .CRITIQUE{background:#fff0ef;color:#d43c35;border-color:#ffd4d0}
+    .HAUTE{background:#fff5e8;color:#d17b17;border-color:#ffe2b8}
+    .MOYENNE{background:#edf4ff;color:#3768ce;border-color:#d7e5ff}
+    .FAIBLE{background:#eaf8f1;color:#16875d;border-color:#c9edda}
+    .RESOLU,.RESOLVED,.CLOSED{background:#eaf8f1;color:#16875d;border-color:#c9edda}
+    .OUVERT,.NEW{background:#fff5e8;color:#d17b17;border-color:#ffe2b8}
+    .EN_COURS,.IN_PROGRESS,.ASSIGNED{background:#edf4ff;color:#3768ce;border-color:#d7e5ff}
+    .WAITING{background:#fff5e8;color:#d17b17;border-color:#ffe2b8}
+
+    .pagination{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:17px;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .pagination-actions{display:flex;gap:7px}
+
+    #message{
+      display:none;
+      padding:13px 16px;
+      margin-bottom:18px;
+      border-radius:9px;
+      font-weight:600;
+    }
+
+    #message.erreur{
+      display:block;
+      background:var(--red-light);
+      color:var(--red);
+      border:1px solid #ffdada;
+    }
+
+    #message.succes{
+      display:block;
+      background:var(--green-light);
+      color:var(--green);
+      border:1px solid #c9edda;
+    }
+
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(16,29,48,.55);
+      z-index:50;
+      padding:20px;
+      overflow-y:auto;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .modal.show{display:flex}
+
+    .modal-box{
+      width:100%;
+      max-width:650px;
+      background:var(--white);
+      color:var(--text);
+      border-radius:15px;
+      padding:25px;
+      box-shadow:0 20px 60px rgba(0,0,0,.18);
+    }
+
+    .modal-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .modal-header h3{margin:0;font-size:18px}
+
+    .close-modal{
+      border:0;
+      background:var(--bg);
+      color:var(--muted);
+      width:32px;height:32px;
+      border-radius:8px;
+      font-size:19px;
+    }
+
+    .detail-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .detail-item{
+      padding:13px;
+      background:var(--bg);
+      border-radius:9px;
+      min-width:0;
+    }
+
+    .detail-item small{color:var(--muted);display:block;margin-bottom:6px}
+    .detail-item strong{overflow-wrap:anywhere}
+
+    .detail-description{
+      margin-top:15px;
+      padding:15px;
+      background:var(--bg);
+      border-radius:9px;
+    }
+
+    .detail-description small{color:var(--muted)}
+    .detail-description p{line-height:1.6;overflow-wrap:anywhere}
+
+    .empty{padding:30px;text-align:center;color:var(--muted)}
+
+    body.dark-theme{
+      --bg:#101827;
+      --white:#1b2739;
+      --text:#e7edf7;
+      --muted:#9baac0;
+      --border:#344258;
+      --primary-light:#263b66;
+      --green-light:#173c34;
+      --orange-light:#49351f;
+      --red-light:#482a30;
+      --shadow:0 5px 25px rgba(0,0,0,.15);
+    }
+
+    body.dark-theme .topbar,
+    body.dark-theme .panel,
+    body.dark-theme .stat-card,
+    body.dark-theme .modal-box,
+    body.dark-theme table{
+      background:#1b2739;
+      color:var(--text);
+      border-color:var(--border);
+    }
+
+    body.dark-theme input,
+    body.dark-theme select,
+    body.dark-theme textarea{
+      background:#253247;
+      color:var(--text);
+      border-color:var(--border);
+    }
+
+    body.dark-theme th{background:#253247;color:#bdc9da}
+    body.dark-theme tbody tr:hover{background:#253247}
+    body.dark-theme .chart-track{background:#344258}
+
+    @media(max-width:1050px){
+      .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .dashboard-grid{grid-template-columns:1fr}
+    }
+
+    @media(max-width:760px){
+      .sidebar{width:65px;padding:18px 8px}
+      .logo{padding:0 0 25px;text-align:center}
+      .logo h1{font-size:0}
+      .logo h1 span{font-size:19px}
+      .logo p,.menu-title,.nav-text,.sidebar-bottom{display:none}
+      .nav-item{justify-content:center;padding:12px 5px}
+      .nav-icon{font-size:19px}
+      .main-area{margin-left:65px;width:calc(100% - 65px)}
+      .topbar{padding:0 16px}
+      .content{padding:20px 14px}
+      .form-grid{grid-template-columns:1fr}
+      .form-full{grid-column:auto}
+    }
+
+    @media(max-width:480px){
+      .stats-grid{grid-template-columns:1fr 1fr;gap:9px}
+      .stat-card{padding:13px}
+      .stat-card h3{font-size:23px}
+      .stat-card p{font-size:10px}
+      .stat-icon{width:34px;height:34px}
+      .detail-grid{grid-template-columns:1fr}
+      .system-status{display:none}
+    }
+
+    /* AJOUT DAR : styles de la communication repartie */
+    .dar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-bottom:20px}
+    .dar-card{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:20px;box-shadow:var(--shadow);min-width:0}
+    .dar-card h3{margin:0 0 8px;font-size:14px}
+    .dar-value{font-size:25px;font-weight:750;margin:7px 0}
+    .dar-muted{color:var(--muted);font-size:12px}
+    .dar-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+    .dar-form{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+    .dar-field{display:grid;gap:6px}
+    .dar-field label{font-size:12px;font-weight:650;color:var(--muted)}
+    .dar-field input,.dar-field textarea,.dar-field select{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--white);color:var(--text)}
+    .dar-field textarea{min-height:112px;resize:vertical;font-family:Consolas,monospace;font-size:12px}
+    .dar-output{background:#111c2d;color:#d9e7ff;border-radius:10px;padding:15px;min-height:120px;max-height:330px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace}
+    .dar-status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:7px}
+    .dar-status-dot.online{background:var(--green)}
+    .dar-status-dot.offline{background:var(--red)}
+    .dar-notifications{display:grid;gap:8px;max-height:220px;overflow:auto}
+    .dar-notification{padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);font-size:12px}
+    .dar-help{font-size:12px;color:var(--muted);line-height:1.6}
+    body.dark-theme .dar-card{background:var(--white)}
+    body.dark-theme .dar-field input,body.dark-theme .dar-field textarea,body.dark-theme .dar-field select{background:#1b293d;color:#e8eef8;border-color:#344258}
+    @media(max-width:900px){.dar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.dar-grid{grid-template-columns:1fr}.dar-form{grid-template-columns:1fr}}
+
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <h1>◈ IT<span>Support</span></h1>
+      <p>IT SERVICE MANAGEMENT</p>
+    </div>
+
+    <div class="menu-title">MENU PRINCIPAL</div>
+
+    <nav class="nav-menu">
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">▦</span>
+        <span class="nav-text">Dashboard</span>
+      </button>
+
+      <button class="nav-item" data-page="incidents">
+        <span class="nav-icon">▤</span>
+        <span class="nav-text">Incidents</span>
+      </button>
+
+      <button class="nav-item" data-page="nouveau">
+        <span class="nav-icon">＋</span>
+        <span class="nav-text">Nouvel incident</span>
+      </button>
+
+      <button class="nav-item" data-page="techniciens">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-text">Techniciens</span>
+      </button>
+
+      <button class="nav-item" data-page="utilisateurs">
+        <span class="nav-icon">♙</span>
+        <span class="nav-text">Utilisateurs</span>
+      </button>
+
+      <!-- AJOUT DAR : nouvelle rubrique, les anciennes rubriques restent intactes -->
+      <button class="nav-item" data-page="dar">
+        <span class="nav-icon">⇄</span>
+        <span class="nav-text">Communication DAR</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <strong>ITSupport Platform</strong>
+      Gestion des services informatiques
+    </div>
+  </aside>
+
+  <div class="main-area">
+
+    <header class="topbar">
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+
+      <div class="topbar-right">
+        <div class="system-status">
+          <span class="system-dot"></span>
+          Système actif
+        </div>
+
+        <button type="button" class="theme-button" id="themeToggle"
+                title="Changer le thème">🌙</button>
+
+        <div class="avatar">IT</div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div id="message" role="status"></div>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+
+        <div class="page-heading">
+          <div>
+            <h2>Vue d'ensemble</h2>
+            <p>Bienvenue sur votre espace de gestion ITSupport.</p>
+          </div>
+          <button class="btn btn-primary" onclick="ouvrirPage('nouveau')">
+            + Nouvel incident
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue">▤</span></div>
+            <h3 id="statTotal">0</h3>
+            <p>Total des incidents</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-icon orange">◷</span></div>
+            <h3 id="statOuverts">0</h3>
+            <p>Incidents ouverts</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue">⚙</span></div>
+            <h3 id="statCours">0</h3>
+            <p>En cours de traitement</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-icon green">✓</span></div>
+            <h3 id="statResolus">0</h3>
+            <p>Incidents résolus</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Répartition des incidents</h3>
+                <p>Analyse par priorité</p>
+              </div>
+            </div>
+            <div class="chart-list" id="graphPriorite"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>État des incidents</h3>
+                <p>Répartition par statut</p>
+              </div>
+            </div>
+            <div class="chart-list" id="graphStatut"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Derniers incidents</h3>
+              <p>Les incidents récemment enregistrés</p>
+            </div>
+            <button class="btn btn-light btn-small"
+                    onclick="ouvrirPage('incidents')">Voir tous</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+              <tr>
+                <th>Identifiant</th>
+                <th>Titre</th>
+                <th>Priorité</th>
+                <th>Statut</th>
+                <th>Technicien</th>
+                <th>Détails</th>
+              </tr>
+              </thead>
+              <tbody id="corpsRecents"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- INCIDENTS -->
+      <section class="page" id="page-incidents">
+
+        <div class="page-heading">
+          <div>
+            <h2>Gestion des incidents</h2>
+            <p>Consultez et gérez tous les tickets informatiques.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="filters">
+
+            <label class="filter-search">
+              Recherche
+              <input id="recherche" placeholder="Rechercher par ID ou titre...">
+            </label>
+
+            <label class="filter-control">
+              Priorité
+              <select id="filtrePriorite">
+                <option value="">Toutes</option>
+                <option>FAIBLE</option>
+                <option>MOYENNE</option>
+                <option>HAUTE</option>
+                <option>CRITIQUE</option>
+              </select>
+            </label>
+
+            <label class="filter-control">
+              Statut
+              <select id="filtreStatut">
+                <option value="">Tous</option>
+                <option>OUVERT</option>
+                <option>EN_COURS</option>
+                <option>RESOLU</option>
+              </select>
+            </label>
+
+            <label class="filter-control">
+              Technicien
+              <select id="filtreTechnicien">
+                <option value="">Tous</option>
+              </select>
+            </label>
+
+            <button type="button" class="btn btn-light" id="actualiser">
+              ↻ Actualiser
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+              <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Catégorie</th>
+                <th>Priorité</th>
+                <th>Statut</th>
+                <th>Utilisateur</th>
+                <th>Technicien</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="corps"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <span id="paginationInfo">0 incident</span>
+            <div class="pagination-actions">
+              <button class="btn btn-light btn-small" id="precedent">Précédent</button>
+              <button class="btn btn-light btn-small" id="suivant">Suivant</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOUVEL INCIDENT -->
+      <section class="page" id="page-nouveau">
+
+        <div class="page-heading">
+          <div>
+            <h2>Créer un incident</h2>
+            <p>Enregistrez un nouveau problème informatique.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Informations de l'incident</h3>
+              <p>Les champs marqués sont obligatoires.</p>
+            </div>
+          </div>
+
+          <form id="formulaire">
+            <div class="form-grid">
+
+              <label>
+                Titre de l'incident
+                <input id="titre" required minlength="3" maxlength="100"
+                       placeholder="Ex : Problème de connexion Internet">
+              </label>
+
+              <label>
+                Catégorie
+                <select id="categorie" required>
+                  <option value="Reseau">Réseau</option>
+                  <option value="Materiel">Matériel</option>
+                  <option value="Serveur">Serveur</option>
+                  <option value="Logiciel">Logiciel</option>
+                </select>
+              </label>
+
+              <label>
+                Niveau de priorité
+                <select id="priorite">
+                  <option value="">Automatique</option>
+                  <option>FAIBLE</option>
+                  <option>MOYENNE</option>
+                  <option>HAUTE</option>
+                  <option>CRITIQUE</option>
+                </select>
+              </label>
+
+              <label>
+                Utilisateur concerné
+                <select id="utilisateur" required></select>
+              </label>
+
+              <label>
+                Technicien responsable
+                <select id="technicien"></select>
+              </label>
+
+              <label class="form-full">
+                Description détaillée
+                <textarea id="description" rows="4" required minlength="3"
+                          maxlength="200"
+                          placeholder="Décrivez le problème rencontré..."></textarea>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">+ Créer l'incident</button>
+              <button type="reset" class="btn btn-light">Réinitialiser</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TECHNICIENS -->
+      <section class="page" id="page-techniciens">
+
+        <div class="page-heading">
+          <div>
+            <h2>Équipe technique</h2>
+            <p>Gérez les techniciens et leurs spécialités.</p>
+          </div>
+          <button class="btn btn-primary" onclick="ouvrirFormTechnicien()">
+            + Ajouter un technicien
+          </button>
+        </div>
+
+        <div class="panel" id="formTechnicienPanel" style="display:none">
+          <div class="panel-header">
+            <div>
+              <h3>Nouveau technicien</h3>
+              <p>Remplissez les informations du technicien.</p>
+            </div>
+          </div>
+
+          <form id="formTechnicien">
+            <div class="form-grid">
+              <label>
+                Nom complet
+                <input id="nomTechnicien" required minlength="2"
+                       placeholder="Ex : Ahmed Ben Ali">
+              </label>
+
+              <label>
+                Spécialité
+                <select id="specialiteTechnicien" required>
+                  <option value="">Choisir une spécialité</option>
+                  <option value="Réseau">Réseau</option>
+                  <option value="Matériel">Matériel</option>
+                  <option value="Serveur">Serveur</option>
+                  <option value="Logiciel">Logiciel</option>
+                  <option value="Sécurité">Sécurité</option>
+                  <option value="Support général">Support général</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-light"
+                      onclick="fermerFormTechnicien()">Annuler</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue">⚙</span></div>
+            <h3 id="nombreTechniciens">0</h3>
+            <p>Techniciens enregistrés</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Liste des techniciens</h3>
+              <p>Tous les membres de l'équipe technique.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Spécialité</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="corpsTechniciens"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- UTILISATEURS -->
+      <section class="page" id="page-utilisateurs">
+
+        <div class="page-heading">
+          <div>
+            <h2>Utilisateurs</h2>
+            <p>Gérez les utilisateurs de la plateforme ITSupport.</p>
+          </div>
+          <button class="btn btn-primary" onclick="ouvrirFormUtilisateur()">
+            + Ajouter un utilisateur
+          </button>
+        </div>
+
+        <div class="panel" id="formUtilisateurPanel" style="display:none">
+          <div class="panel-header">
+            <div>
+              <h3>Nouvel utilisateur</h3>
+              <p>Ajoutez un utilisateur au système.</p>
+            </div>
+          </div>
+
+          <form id="formUtilisateur">
+            <div class="form-grid">
+              <label>
+                Nom complet
+                <input id="nomUtilisateurInput" required minlength="2"
+                       placeholder="Ex : Amira Trabelsi">
+              </label>
+
+              <label>
+                Service
+                <select id="serviceUtilisateur" required>
+                  <option value="">Choisir un service</option>
+                  <option value="Informatique">Informatique</option>
+                  <option value="Ressources humaines">Ressources humaines</option>
+                  <option value="Comptabilité">Comptabilité</option>
+                  <option value="Administration">Administration</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Direction">Direction</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-light"
+                      onclick="fermerFormUtilisateur()">Annuler</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-icon green">♙</span></div>
+            <h3 id="nombreUtilisateurs">0</h3>
+            <p>Utilisateurs enregistrés</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Liste des utilisateurs</h3>
+              <p>Tous les utilisateurs enregistrés dans le système.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Service</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="corpsUtilisateurs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- AJOUT DAR : interface de communication TCP / UDP -->
+      <section class="page" id="page-dar">
+        <div class="page-heading">
+          <div>
+            <h2>Communication répartie – DAR</h2>
+            <p>Supervision du serveur TCP, envoi de commandes et réception des notifications UDP.</p>
+          </div>
+          <button class="btn btn-light" type="button" onclick="darActualiserEtat()">↻ Vérifier la connexion</button>
+        </div>
+
+        <div class="dar-grid">
+          <div class="dar-card">
+            <div class="stat-top"><span class="stat-icon blue">⇄</span><span class="dar-muted">TCP</span></div>
+            <h3>État du serveur</h3>
+            <div class="dar-value" id="darTcpEtat"><span class="dar-status-dot"></span>Vérification...</div>
+            <div class="dar-muted" id="darTcpDetails">Port TCP : 1234</div>
+          </div>
+          <div class="dar-card">
+            <div class="stat-top"><span class="stat-icon green">⚡</span><span class="dar-muted">REST → TCP</span></div>
+            <h3>Passerelle de communication</h3>
+            <div class="dar-value" id="darBridgeEtat">En attente</div>
+            <div class="dar-muted">L'interface web transmet les commandes au serveur TCP via une ressource REST.</div>
+          </div>
+          <div class="dar-card">
+            <div class="stat-top"><span class="stat-icon orange">↗</span><span class="dar-muted">UDP</span></div>
+            <h3>Notifications reçues</h3>
+            <div class="dar-value" id="darNotifCount">0</div>
+            <div class="dar-muted">Messages relayés par le programme ClientUDP.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div><h3>Envoyer une commande TCP</h3><p>Les commandes sont exécutées par le serveur TCP et transmises à l'API REST existante.</p></div>
+          </div>
+          <div class="dar-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="dar-card">
+              <h3>Commandes rapides</h3>
+              <div class="dar-actions">
+                <button class="btn btn-primary" type="button" onclick="darCommandeSimple('LISTE')">Lister les incidents</button>
+              </div>
+              <div class="dar-form">
+                <div class="dar-field"><label for="darIncidentId">Identifiant de l'incident</label><input id="darIncidentId" placeholder="Ex. INC-001"></div>
+                <button class="btn btn-light" type="button" onclick="darLireIncident()">Lire l'incident</button>
+              </div>
+              <p class="dar-help">Commandes disponibles : LISTE, LIRE, CREER, MODIFIER et SUPPRIMER.</p>
+            </div>
+            <div class="dar-card">
+              <h3>Commande personnalisée</h3>
+              <div class="dar-field">
+                <label for="darCommandeTexte">Commande et données JSON (si nécessaire)</label>
+                <textarea id="darCommandeTexte" spellcheck="false" placeholder="Exemple pour créer :&#10;CREER&#10;{&quot;titre&quot;:&quot;Panne réseau&quot;,&quot;description&quot;:&quot;Connexion indisponible&quot;,&quot;categorie&quot;:&quot;RESEAU&quot;,&quot;utilisateurId&quot;:&quot;U001&quot;,&quot;technicienId&quot;:&quot;T002&quot;}"></textarea>
+              </div>
+              <div class="dar-actions"><button class="btn btn-primary" type="button" onclick="darEnvoyerCommandePersonnalisee()">Envoyer via TCP</button><button class="btn btn-light" type="button" onclick="darEffacerCommande()">Effacer</button></div>
+            </div>
+          </div>
+          <div class="panel-header"><div><h3>Réponse du serveur</h3><p id="darDerniereAction">Aucune commande envoyée pour le moment.</p></div></div>
+          <pre class="dar-output" id="darSortie">En attente d'une commande...</pre>
+        </div>
+
+        <div class="panel" style="margin-top:20px">
+          <div class="panel-header"><div><h3>Notifications UDP</h3><p>Les notifications générées après une création, modification ou suppression via TCP apparaîtront ici.</p></div><button class="btn btn-light btn-small" type="button" onclick="darChargerNotifications()">Actualiser</button></div>
+          <div class="dar-notifications" id="darNotifications"><div class="dar-notification">Aucune notification reçue pour le moment.</div></div>
+          <p class="dar-help">Pour alimenter cette liste, démarre également le programme Java <strong>ClientUDP</strong>. Il écoute le port UDP 1235 et transmet les messages à l'interface.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL DETAILS -->
+<div class="modal" id="modalDetails">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Détails de l'incident</h3>
+      <button class="close-modal" id="fermerModal">×</button>
+    </div>
+    <div id="contenuDetails"></div>
+  </div>
+</div>
+
+<script>
+  const API = 'api';
+  let utilisateurs = [], techniciens = [];
+
+  let tousIncidents = [];
+  let pageActuelle = 1;
+  let taillePage = 8;
+
+  const $ = id => document.getElementById(id);
+
+  /* THEME CLAIR / SOMBRE */
+
+  function initialiserTheme(){
+    const theme = localStorage.getItem('itsupport-theme');
+
+    if(theme === 'dark'){
+      document.body.classList.add('dark-theme');
+      $('themeToggle').textContent = '☀️';
+    }else{
+      $('themeToggle').textContent = '🌙';
+    }
+  }
+
+  $('themeToggle').addEventListener('click',()=>{
+    document.body.classList.toggle('dark-theme');
+
+    const sombre = document.body.classList.contains('dark-theme');
+
+    localStorage.setItem('itsupport-theme',sombre?'dark':'light');
+    $('themeToggle').textContent = sombre?'☀️':'🌙';
+  });
+
+  /* NAVIGATION */
+
+  function ouvrirPage(page){
+    document.querySelectorAll('.page').forEach(p=>{
+      p.classList.remove('active');
+    });
+
+    document.querySelectorAll('.nav-item').forEach(b=>{
+      b.classList.remove('active');
+    });
+
+    const section = $('page-'+page);
+    if(!section) return;
+
+    section.classList.add('active');
+
+    const bouton = document.querySelector(
+            `.nav-item[data-page="${page}"]`
+    );
+
+    if(bouton) bouton.classList.add('active');
+
+    const titres = {
+      dashboard:'Dashboard',
+      incidents:'Gestion des incidents',
+      nouveau:'Nouvel incident',
+      techniciens:'Techniciens',
+      utilisateurs:'Utilisateurs',
+      dar:'Communication répartie – DAR'
+    };
+
+    $('topbarTitle').textContent = titres[page] || 'ITSupport';
+
+    if(page==='techniciens') afficherTechniciens();
+    if(page==='utilisateurs') afficherUtilisateurs();
+  }
+
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    b.addEventListener('click',()=>ouvrirPage(b.dataset.page));
+  });
+
+  /* MESSAGE */
+
+  function afficher(texte,type){
+    const m=$('message');
+    m.textContent=texte;
+    m.className=type;
+
+    if(type==='succes'){
+      setTimeout(()=>{
+        m.className='';
+      },3500);
+    }
+  }
+
+  /* APPEL REST */
+
+  async function appel(chemin,options={}){
+    const reponse=await fetch(`${API}/${chemin}`,{
+      headers:{'Content-Type':'application/json'},
+      ...options
+    });
+
+    if(reponse.status===204) return null;
+
+    const corps=await reponse.json().catch(()=>null);
+
+    if(!reponse.ok){
+      const message=corps?.message || corps?.error ||
+              `Erreur HTTP ${reponse.status}`;
+      throw new Error(message);
+    }
+
+    return corps;
+  }
+
+  /* REMPLISSAGE DES LISTES */
+
+  function remplirListe(select,elements,valeur,libelle,vide){
+    select.replaceChildren();
+
+    if(vide!==undefined){
+      select.append(new Option(vide,''));
+    }
+
+    elements.forEach(e=>{
+      select.append(new Option(libelle(e),valeur(e)));
+    });
+  }
+
+  const nomUtilisateur=id=>
+          (utilisateurs.find(u=>String(u.id)===String(id))||{}).nom ||
+          id || 'Non assigné';
+
+  const nomTechnicien=id=>
+          (techniciens.find(t=>String(t.id)===String(id))||{}).nom ||
+          id || 'Non assigné';
+
+  /* CHARGER UTILISATEURS ET TECHNICIENS */
+
+  async function chargerReferences(){
+    [utilisateurs,techniciens]=await Promise.all([
+      appel('utilisateurs'),
+      appel('techniciens')
+    ]);
+
+    if(!Array.isArray(utilisateurs)) utilisateurs=[];
+    if(!Array.isArray(techniciens)) techniciens=[];
+
+    remplirListe(
+            $('utilisateur'),
+            utilisateurs,
+            u=>u.id,
+            u=>`${u.nom} (${u.service})`
+    );
+
+    remplirListe(
+            $('technicien'),
+            techniciens,
+            t=>t.id,
+            t=>`${t.nom} – ${t.specialite}`,
+            'Automatique'
+    );
+
+    remplirListe(
+            $('filtreTechnicien'),
+            techniciens,
+            t=>t.id,
+            t=>t.nom,
+            'Tous'
+    );
+
+    afficherTechniciens();
+    afficherUtilisateurs();
+  }
+
+  /* CELLULE TABLEAU */
+
+  function cellule(ligne,texte,classe){
+    const td=ligne.insertCell();
+    td.textContent=texte??'';
+    if(classe) td.className=classe;
+    return td;
+  }
+
+  /* BADGE */
+
+  function badge(ligne,valeur){
+    const td=ligne.insertCell();
+    const s=document.createElement('span');
+    s.className=`badge ${valeur||''}`;
+    s.textContent=valeur||'Non définie';
+    td.append(s);
+  }
+
+  /* CHARGEMENT INCIDENTS */
+
+  async function chargerIncidents(){
+    tousIncidents=await appel('incidents');
+
+    if(!Array.isArray(tousIncidents)){
+      throw new Error('Format des incidents invalide.');
+    }
+
+    pageActuelle=1;
+    actualiserDashboard();
+    afficherTableauIncidents();
+    afficherRecents();
+  }
+
+  /* FILTRAGE */
+
+  function obtenirIncidentsFiltres(){
+    const recherche=$('recherche').value.trim().toLowerCase();
+    const priorite=$('filtrePriorite').value;
+    const statut=$('filtreStatut').value;
+    const technicien=$('filtreTechnicien').value;
+
+    return tousIncidents.filter(i=>{
+      const correspondRecherche=
+              !recherche ||
+              String(i.id||'').toLowerCase().includes(recherche) ||
+              String(i.titre||'').toLowerCase().includes(recherche);
+
+      const correspondPriorite=!priorite || i.priorite===priorite;
+      const correspondStatut=!statut || i.statut===statut;
+      const correspondTechnicien=
+              !technicien || String(i.technicienId)===technicien;
+
+      return correspondRecherche &&
+              correspondPriorite &&
+              correspondStatut &&
+              correspondTechnicien;
+    });
+  }
+
+  /* TABLEAU INCIDENTS */
+
+  function afficherTableauIncidents(){
+    const incidents=obtenirIncidentsFiltres();
+    const corps=$('corps');
+    corps.replaceChildren();
+
+    const debut=(pageActuelle-1)*taillePage;
+    const pageIncidents=incidents.slice(debut,debut+taillePage);
+
+    if(incidents.length===0){
+      const l=corps.insertRow();
+      const td=l.insertCell();
+      td.colSpan=9;
+      td.className='empty';
+      td.textContent='Aucun incident trouvé.';
+    }
+
+    for(const i of pageIncidents){
+      const l=corps.insertRow();
+
+      const idCell=cellule(l,i.id);
+      idCell.className='ticket-id';
+
+      cellule(l,i.titre,'large');
+      cellule(l,i.categorie);
+      badge(l,i.priorite);
+      badge(l,i.statut);
+      cellule(l,nomUtilisateur(i.utilisateurId));
+      cellule(l,nomTechnicien(i.technicienId));
+      cellule(l,i.dateCreation);
+
+      const actions=l.insertCell();
+      const groupe=document.createElement('div');
+      groupe.className='action-group';
+
+      const detail=document.createElement('button');
+      detail.className='btn btn-light btn-small';
+      detail.textContent='Voir';
+      detail.onclick=()=>afficherDetails(i);
+      groupe.append(detail);
+
+      if(!['RESOLU','RESOLVED','CLOSED'].includes(i.statut)){
+        const b=document.createElement('button');
+        b.className='btn btn-primary btn-small';
+
+        b.textContent=['OUVERT','NEW'].includes(i.statut)
+                ?'Prendre en charge':'Résoudre';
+
+        b.onclick=()=>changerStatut(
+                i,
+                ['OUVERT','NEW'].includes(i.statut)
+                        ?'EN_COURS':'RESOLU'
+        );
+
+        groupe.append(b);
+      }
+
+      const s=document.createElement('button');
+      s.className='btn btn-danger btn-small';
+      s.textContent='Supprimer';
+      s.onclick=()=>supprimer(i);
+      groupe.append(s);
+
+      actions.append(groupe);
+    }
+
+    $('paginationInfo').textContent=incidents.length===0
+            ?'0 incident'
+            :`${debut+1} à ${Math.min(debut+taillePage,incidents.length)} sur ${incidents.length} incidents`;
+
+    $('precedent').disabled=pageActuelle<=1;
+    $('suivant').disabled=debut+taillePage>=incidents.length;
+
+    $('precedent').style.opacity=$('precedent').disabled?'.5':'1';
+    $('suivant').style.opacity=$('suivant').disabled?'.5':'1';
+  }
+
+  /* PAGINATION */
+
+  $('precedent').addEventListener('click',()=>{
+    if(pageActuelle>1){
+      pageActuelle--;
+      afficherTableauIncidents();
+    }
+  });
+
+  $('suivant').addEventListener('click',()=>{
+    const incidents=obtenirIncidentsFiltres();
+
+    if(pageActuelle*taillePage<incidents.length){
+      pageActuelle++;
+      afficherTableauIncidents();
+    }
+  });
+
+  /* RECHERCHE ET FILTRES */
+
+  $('recherche').addEventListener('input',()=>{
+    pageActuelle=1;
+    afficherTableauIncidents();
+  });
+
+  ['filtrePriorite','filtreStatut','filtreTechnicien'].forEach(id=>{
+    $(id).addEventListener('change',()=>{
+      pageActuelle=1;
+      afficherTableauIncidents();
+    });
+  });
+
+  $('actualiser').addEventListener('click',actualiser);
+
+  /* DASHBOARD */
+
+  function actualiserDashboard(){
+    const total=tousIncidents.length;
+
+    const ouverts=tousIncidents.filter(i=>
+            i.statut==='OUVERT'||i.statut==='NEW'
+    ).length;
+
+    const enCours=tousIncidents.filter(i=>
+            ['EN_COURS','IN_PROGRESS','ASSIGNED'].includes(i.statut)
+    ).length;
+
+    const resolus=tousIncidents.filter(i=>
+            ['RESOLU','RESOLVED','CLOSED'].includes(i.statut)
+    ).length;
+
+    $('statTotal').textContent=total;
+    $('statOuverts').textContent=ouverts;
+    $('statCours').textContent=enCours;
+    $('statResolus').textContent=resolus;
+
+    afficherGraphique('graphPriorite',[
+      {nom:'Critique',valeur:tousIncidents.filter(i=>i.priorite==='CRITIQUE').length,couleur:'red'},
+      {nom:'Haute',valeur:tousIncidents.filter(i=>i.priorite==='HAUTE').length,couleur:'orange'},
+      {nom:'Moyenne',valeur:tousIncidents.filter(i=>i.priorite==='MOYENNE').length,couleur:'blue'},
+      {nom:'Faible',valeur:tousIncidents.filter(i=>i.priorite==='FAIBLE').length,couleur:'green'}
+    ],total);
+
+    afficherGraphique('graphStatut',[
+      {nom:'Ouverts',valeur:ouverts,couleur:'orange'},
+      {nom:'En cours',valeur:enCours,couleur:'blue'},
+      {nom:'Résolus',valeur:resolus,couleur:'green'}
+    ],total);
+  }
+
+  function afficherGraphique(id,donnees,total){
+    const conteneur=$(id);
+    conteneur.replaceChildren();
+
+    donnees.forEach(d=>{
+      const pourcentage=total?Math.round(d.valeur/total*100):0;
+      const item=document.createElement('div');
+      item.className='chart-item';
+
+      const label=document.createElement('div');
+      label.className='chart-label';
+
+      const nom=document.createElement('span');
+      nom.textContent=d.nom;
+
+      const valeur=document.createElement('strong');
+      valeur.textContent=`${d.valeur} (${pourcentage}%)`;
+
+      label.append(nom,valeur);
+
+      const track=document.createElement('div');
+      track.className='chart-track';
+
+      const fill=document.createElement('div');
+      fill.className=`chart-fill ${d.couleur}`;
+      fill.style.width=`${pourcentage}%`;
+
+      track.append(fill);
+      item.append(label,track);
+      conteneur.append(item);
+    });
+  }
+
+  /* DERNIERS INCIDENTS */
+
+  function afficherRecents(){
+    const corps=$('corpsRecents');
+    corps.replaceChildren();
+
+    const incidents=[...tousIncidents].slice(0,5);
+
+    if(incidents.length===0){
+      const l=corps.insertRow();
+      const td=l.insertCell();
+      td.colSpan=6;
+      td.className='empty';
+      td.textContent='Aucun incident enregistré.';
+    }
+
+    incidents.forEach(i=>{
+      const l=corps.insertRow();
+
+      const idCell=cellule(l,i.id);
+      idCell.className='ticket-id';
+
+      cellule(l,i.titre,'large');
+      badge(l,i.priorite);
+      badge(l,i.statut);
+      cellule(l,nomTechnicien(i.technicienId));
+
+      const td=l.insertCell();
+      const b=document.createElement('button');
+      b.className='btn btn-light btn-small';
+      b.textContent='Détails';
+      b.onclick=()=>afficherDetails(i);
+      td.append(b);
+    });
+  }
+
+  /* DETAILS INCIDENT */
+
+  function afficherDetails(incident){
+    const contenu=$('contenuDetails');
+    contenu.replaceChildren();
+
+    const grille=document.createElement('div');
+    grille.className='detail-grid';
+
+    const details=[
+      ['Identifiant',incident.id],
+      ['Titre',incident.titre],
+      ['Catégorie',incident.categorie],
+      ['Priorité',incident.priorite],
+      ['Statut',incident.statut],
+      ['Utilisateur',nomUtilisateur(incident.utilisateurId)],
+      ['Technicien',nomTechnicien(incident.technicienId)],
+      ['Date de création',incident.dateCreation]
+    ];
+
+    details.forEach(d=>{
+      const item=document.createElement('div');
+      item.className='detail-item';
+
+      const small=document.createElement('small');
+      small.textContent=d[0];
+
+      const strong=document.createElement('strong');
+      strong.textContent=d[1]||'Non renseigné';
+
+      item.append(small,strong);
+      grille.append(item);
+    });
+
+    const description=document.createElement('div');
+    description.className='detail-description';
+
+    const small=document.createElement('small');
+    small.textContent='Description';
+
+    const p=document.createElement('p');
+    p.textContent=incident.description||'Aucune description disponible.';
+
+    description.append(small,p);
+    contenu.append(grille,description);
+
+    $('modalDetails').classList.add('show');
+  }
+
+  $('fermerModal').addEventListener('click',()=>{
+    $('modalDetails').classList.remove('show');
+  });
+
+  $('modalDetails').addEventListener('click',e=>{
+    if(e.target===$('modalDetails')){
+      $('modalDetails').classList.remove('show');
+    }
+  });
+
+  /* TECHNICIENS */
+
+  function ouvrirFormTechnicien(){
+    $('formTechnicienPanel').style.display='block';
+    $('nomTechnicien').focus();
+  }
+
+  function fermerFormTechnicien(){
+    $('formTechnicienPanel').style.display='none';
+    $('formTechnicien').reset();
+  }
+
+  function afficherTechniciens(){
+    const corps=$('corpsTechniciens');
+    corps.replaceChildren();
+
+    $('nombreTechniciens').textContent=techniciens.length;
+
+    if(techniciens.length===0){
+      const l=corps.insertRow();
+      const td=l.insertCell();
+      td.colSpan=4;
+      td.className='empty';
+      td.textContent='Aucun technicien trouvé.';
+      return;
+    }
+
+    techniciens.forEach(t=>{
+      const l=corps.insertRow();
+
+      cellule(l,t.id);
+      cellule(l,t.nom);
+      cellule(l,t.specialite);
+
+      const td=l.insertCell();
+      const bouton=document.createElement('button');
+      bouton.className='btn btn-danger btn-small';
+      bouton.textContent='Supprimer';
+      bouton.onclick=()=>supprimerTechnicien(t);
+      td.append(bouton);
+    });
+  }
+
+  $('formTechnicien').addEventListener('submit',async evenement=>{
+    evenement.preventDefault();
+
+    const donnees={
+      nom:$('nomTechnicien').value.trim(),
+      specialite:$('specialiteTechnicien').value
+    };
+
+    try{
+      await appel('techniciens',{
+        method:'POST',
+        body:JSON.stringify(donnees)
+      });
+
+      afficher('Technicien ajouté avec succès.','succes');
+      fermerFormTechnicien();
+      await chargerReferences();
+
+    }catch(e){
+      afficher('Impossible d’ajouter le technicien : '+e.message,'erreur');
+    }
+  });
+
+  async function supprimerTechnicien(technicien){
+    const utilise=tousIncidents.some(i=>
+            String(i.technicienId)===String(technicien.id) &&
+            !['RESOLU','RESOLVED','CLOSED'].includes(i.statut)
+    );
+
+    if(utilise){
+      afficher('Ce technicien est affecté à un incident non résolu. Réaffectez cet incident avant de le supprimer.','erreur');
+      return;
+    }
+
+    if(!confirm(`Voulez-vous supprimer le technicien ${technicien.nom} ?`)) return;
+
+    try{
+      await appel(`techniciens/${encodeURIComponent(technicien.id)}`,{
+        method:'DELETE'
+      });
+
+      afficher('Technicien supprimé avec succès.','succes');
+      await chargerReferences();
+      await chargerIncidents();
+
+    }catch(e){
+      afficher('Impossible de supprimer le technicien : '+e.message,'erreur');
+    }
+  }
+
+  /* UTILISATEURS */
+
+  function ouvrirFormUtilisateur(){
+    $('formUtilisateurPanel').style.display='block';
+    $('nomUtilisateurInput').focus();
+  }
+
+  function fermerFormUtilisateur(){
+    $('formUtilisateurPanel').style.display='none';
+    $('formUtilisateur').reset();
+  }
+
+  function afficherUtilisateurs(){
+    const corps=$('corpsUtilisateurs');
+    corps.replaceChildren();
+
+    $('nombreUtilisateurs').textContent=utilisateurs.length;
+
+    if(utilisateurs.length===0){
+      const l=corps.insertRow();
+      const td=l.insertCell();
+      td.colSpan=4;
+      td.className='empty';
+      td.textContent='Aucun utilisateur trouvé.';
+      return;
+    }
+
+    utilisateurs.forEach(u=>{
+      const l=corps.insertRow();
+
+      cellule(l,u.id);
+      cellule(l,u.nom);
+      cellule(l,u.service);
+
+      const td=l.insertCell();
+      const bouton=document.createElement('button');
+      bouton.className='btn btn-danger btn-small';
+      bouton.textContent='Supprimer';
+      bouton.onclick=()=>supprimerUtilisateur(u);
+      td.append(bouton);
+    });
+  }
+
+  $('formUtilisateur').addEventListener('submit',async evenement=>{
+    evenement.preventDefault();
+
+    const donnees={
+      nom:$('nomUtilisateurInput').value.trim(),
+      service:$('serviceUtilisateur').value
+    };
+
+    try{
+      await appel('utilisateurs',{
+        method:'POST',
+        body:JSON.stringify(donnees)
+      });
+
+      afficher('Utilisateur ajouté avec succès.','succes');
+      fermerFormUtilisateur();
+      await chargerReferences();
+
+    }catch(e){
+      afficher('Impossible d’ajouter l’utilisateur : '+e.message,'erreur');
+    }
+  });
+
+  async function supprimerUtilisateur(utilisateur){
+    const utilise=tousIncidents.some(i=>
+            String(i.utilisateurId)===String(utilisateur.id)
+    );
+
+    if(utilise){
+      afficher('Cet utilisateur possède déjà des incidents. Suppression refusée pour préserver les données.','erreur');
+      return;
+    }
+
+    if(!confirm(`Voulez-vous supprimer l'utilisateur ${utilisateur.nom} ?`)) return;
+
+    try{
+      await appel(`utilisateurs/${encodeURIComponent(utilisateur.id)}`,{
+        method:'DELETE'
+      });
+
+      afficher('Utilisateur supprimé avec succès.','succes');
+      await chargerReferences();
+      await chargerIncidents();
+
+    }catch(e){
+      afficher('Impossible de supprimer l’utilisateur : '+e.message,'erreur');
+    }
+  }
+
+  /* CHANGER STATUT */
+
+  async function changerStatut(incident,statut){
+    try{
+      await appel(`incidents/${encodeURIComponent(incident.id)}`,{
+        method:'PUT',
+        body:JSON.stringify({...incident,statut})
+      });
+
+      afficher(`${incident.id} : statut ${statut}`,'succes');
+      await chargerIncidents();
+
+    }catch(e){
+      afficher(e.message,'erreur');
+    }
+  }
+
+  /* SUPPRIMER INCIDENT */
+
+  async function supprimer(incident){
+    if(!confirm(`Supprimer ${incident.id} ?`)) return;
+
+    try{
+      await appel(`incidents/${encodeURIComponent(incident.id)}`,{
+        method:'DELETE'
+      });
+
+      afficher(`${incident.id} supprimé`,'succes');
+      await chargerIncidents();
+
+    }catch(e){
+      afficher(e.message,'erreur');
+    }
+  }
+
+  /* CREER INCIDENT */
+
+  $('formulaire').addEventListener('submit',async evenement=>{
+    evenement.preventDefault();
+
+    const donnees={
+      titre:$('titre').value.trim(),
+      description:$('description').value.trim(),
+      categorie:$('categorie').value,
+      utilisateurId:$('utilisateur').value,
+      priorite:$('priorite').value||null,
+      technicienId:$('technicien').value||null
+    };
+
+    try{
+      const cree=await appel('incidents',{
+        method:'POST',
+        body:JSON.stringify(donnees)
+      });
+
+      afficher(`Incident ${cree.id} créé avec succès.`,'succes');
+      $('formulaire').reset();
+
+      await chargerIncidents();
+      ouvrirPage('incidents');
+
+    }catch(e){
+      afficher(e.message,'erreur');
+    }
+  });
+
+  /* ACTUALISER */
+
+  async function actualiser(){
+    try{
+      await chargerReferences();
+      await chargerIncidents();
+      afficher('Données actualisées avec succès.','succes');
+    }catch(e){
+      afficher(e.message,'erreur');
+    }
+  }
+
+  /* AJOUT DAR : communication de l'interface avec le serveur TCP */
+  let darNotificationsConnues = 0;
+
+  async function darActualiserEtat(){
+    const etat=$('darTcpEtat');
+    const details=$('darTcpDetails');
+    try{
+      const r=await fetch(`${API}/dar/status`,{headers:{'Accept':'application/json'}});
+      if(!r.ok) throw new Error(`HTTP ${r.status}`);
+      const data=await r.json();
+      if(data.connected){
+        etat.innerHTML='<span class="dar-status-dot online"></span>Connecté';
+        details.textContent=`Serveur TCP actif – ${data.host}:${data.port}`;
+        $('darBridgeEtat').textContent='Disponible';
+      }else{
+        etat.innerHTML='<span class="dar-status-dot offline"></span>Déconnecté';
+        details.textContent=`Serveur TCP inaccessible – ${data.host}:${data.port}`;
+        $('darBridgeEtat').textContent='Passerelle prête';
+      }
+    }catch(e){
+      etat.innerHTML='<span class="dar-status-dot offline"></span>Indisponible';
+      details.textContent='Impossible de contacter la passerelle REST /dar/status.';
+      $('darBridgeEtat').textContent='Erreur';
+    }
+  }
+
+  async function darEnvoyerCommande(commande){
+    const sortie=$('darSortie');
+    $('darDerniereAction').textContent=`Commande envoyée : ${commande.split('\n')[0]} – ${new Date().toLocaleTimeString()}`;
+    sortie.textContent='Envoi de la commande au serveur TCP...';
+    $('darBridgeEtat').textContent='Communication...';
+    try{
+      const r=await fetch(`${API}/dar/command`,{
+        method:'POST',
+        headers:{'Content-Type':'text/plain; charset=UTF-8','Accept':'application/json'},
+        body:commande
+      });
+      const data=await r.json();
+      if(!r.ok) throw new Error(data.message||`HTTP ${r.status}`);
+      $('darBridgeEtat').textContent='Disponible';
+      const code=Number(data.tcpStatus||0);
+      let contenu=data.body||'';
+      try{contenu=JSON.stringify(JSON.parse(contenu),null,2)}catch(_e){}
+      sortie.textContent=`Réponse TCP – HTTP ${code}\n\n${contenu}`;
+      if(code>=200 && code<300) afficher('Commande TCP exécutée avec succès.','succes');
+      else afficher(`Le serveur a retourné HTTP ${code}.`,'erreur');
+      await chargerIncidents();
+      await darChargerNotifications();
+    }catch(e){
+      $('darBridgeEtat').textContent='Erreur';
+      sortie.textContent='Erreur de communication : '+e.message+'\nVérifie que Tomcat et ServeurTCP.java sont démarrés.';
+      afficher('Échec de la communication TCP : '+e.message,'erreur');
+    }
+  }
+
+  function darCommandeSimple(commande){darEnvoyerCommande(commande)}
+
+  function darLireIncident(){
+    const id=$('darIncidentId').value.trim();
+    if(!id){afficher('Saisis un identifiant d’incident.','erreur');return}
+    darEnvoyerCommande('LIRE '+id);
+  }
+
+  function darEnvoyerCommandePersonnalisee(){
+    const commande=$('darCommandeTexte').value.trim();
+    if(!commande){afficher('Saisis une commande TCP.','erreur');return}
+    darEnvoyerCommande(commande);
+  }
+
+  function darEffacerCommande(){$('darCommandeTexte').value=''}
+
+  async function darChargerNotifications(){
+    try{
+      const r=await fetch(`${API}/dar/notifications`,{headers:{'Accept':'application/json'}});
+      if(!r.ok) throw new Error(`HTTP ${r.status}`);
+      const messages=await r.json();
+      const zone=$('darNotifications');
+      zone.replaceChildren();
+      $('darNotifCount').textContent=messages.length;
+      if(!messages.length){
+        const vide=document.createElement('div');vide.className='dar-notification';vide.textContent='Aucune notification reçue pour le moment.';zone.append(vide);return;
+      }
+      messages.slice().reverse().forEach(message=>{
+        const item=document.createElement('div');item.className='dar-notification';
+        item.textContent=typeof message==='string'?message:JSON.stringify(message);
+        zone.append(item);
+      });
+    }catch(e){
+      $('darNotifications').textContent='Service de notifications indisponible.';
+    }
+  }
+
+  /* INITIALISATION */
+
+  async function initialiser(){
+    initialiserTheme();
+
+    try{
+      await chargerReferences();
+      await chargerIncidents();
+
+    }catch(e){
+      afficher(
+              'Connexion au service impossible : '+e.message,
+              'erreur'
+      );
+    }
+  }
+
+  initialiser();
+
+  // Vérification périodique uniquement lorsque la rubrique DAR est ouverte.
+  setInterval(()=>{
+    if($('page-dar')?.classList.contains('active')){
+      darActualiserEtat();
+      darChargerNotifications();
+    }
+  },10000);
+</script>
+
+</body>
+</html>
